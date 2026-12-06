@@ -1,0 +1,6 @@
+{
+  "name": "PlayStation 5 UI",
+  "description": "Authentic launch PlayStation 5 console user interface featuring the Games and Media home screens, Control Center, Settings menu, dynamic ambient particle background, and synthesized UI audio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
