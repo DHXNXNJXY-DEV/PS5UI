@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ps5-font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ps5-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ps5-blue: #0070D1;
+    --ps5-blue-glow: #2D9CFF;
+    --ps5-gold: #E5C17B;
+    --ps5-surface: rgba(20, 24, 34, 0.78);
+    --ps5-surface-solid: #141822;
+    --ps5-border: rgba(255, 255, 255, 0.14);
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #050811;
+    font-family: var(--ps5-font-body);
+    color: #f8fafc;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--ps5-font-display);
+  }
+}
+
+/* Iconic PS5 breathing focus outline */
+@keyframes ps5RingPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2.5px rgba(255, 255, 255, 0.96),
+      0 0 18px rgba(173, 216, 255, 0.45),
+      0 0 36px rgba(0, 112, 209, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2.5px rgba(255, 255, 255, 0.65),
+      0 0 10px rgba(173, 216, 255, 0.22),
+      0 0 22px rgba(0, 112, 209, 0.12);
+  }
+}
+
+.ps5-focus-ring {
+  animation: ps5RingPulse 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* PS5 stadium action button focus halo */
+@keyframes ps5ButtonGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.92),
+      0 0 0 5px rgba(255, 255, 255, 0.14),
+      0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.62),
+      0 0 0 5px rgba(255, 255, 255, 0.06),
+      0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.ps5-btn-focused {
+  animation: ps5ButtonGlow 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Rest mode amber lightbar breathing */
+@keyframes ps5AmberPulse {
+  0%, 100% {
+    opacity: 0.92;
+    box-shadow: 0 0 28px 6px rgba(245, 158, 11, 0.55);
+  }
+  50% {
+    opacity: 0.22;
+    box-shadow: 0 0 10px 2px rgba(245, 158, 11, 0.18);
+  }
+}
+
+.ps5-rest-pulse {
+  animation: ps5AmberPulse 3.2s ease-in-out infinite;
+}
+
+/* Boot logo bloom */
+@keyframes ps5BootBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+    filter: blur(8px);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1.03);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: blur(6px);
+  }
+}
+
+.ps5-boot-logo {
+  animation: ps5BootBloom 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle PS5 glass surface */
+.ps5-glass {
+  background: rgba(19, 23, 33, 0.8);
+  backdrop-filter: blur(26px) saturate(135%);
+  -webkit-backdrop-filter: blur(26px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.ps5-glass-light {
+  background: rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Accessibility modes controlled live from Settings -> Accessibility */
+.ps5-high-contrast .ps5-glass {
+  background: rgba(6, 8, 14, 0.96);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.ps5-bold-text {
+  font-weight: 600;
+}
+
+.ps5-reduced-motion *,
+.ps5-reduced-motion *::before,
+.ps5-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps5-focus-ring,
+  .ps5-btn-focused,
+  .ps5-rest-pulse {
+    animation: none;
+  }
+}
+
+/* Clean PS5 scrollbars */
+.ps5-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.ps5-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ps5-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+.ps5-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
